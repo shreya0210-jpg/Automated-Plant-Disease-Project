@@ -5,7 +5,7 @@ from common import load, gradcam, EVAL_TF
 from recommendations import advise
 
 st.set_page_config(page_title="Plant Disease Detector", page_icon="🌿")
-get_model = st.cache_resource(lambda: load("models/efficientnet_b0_plant.pt"))
+get_model = st.cache_resource(lambda: load("efficientnet_b0_plant.pt"))
 st.title("🌿 Plant Disease Detector")
 st.caption("Upload or photograph one leaf against a plain background. Covers 14 crops in the PlantVillage dataset.")
 up = st.file_uploader("Leaf image", type=["jpg","jpeg","png"])

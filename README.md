@@ -1,19 +1,46 @@
-# Automated Plant Disease Detection
+# 🌿 Automated Plant Disease Detection
 
-## Run the app (model included)
-    pip install -r requirements.txt
-    streamlit run app.py
+Upload a photo of a leaf to identify the disease, see a confidence score and a heatmap, and get general treatment advice.
 
-## Reproduce training
-    git clone https://github.com/spMohanty/PlantVillage-Dataset pv
-    curl -L -o effb0.pth https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-weights/efficientnet_b0_ra-3dd342df.pth
-    mkdir -p models outputs
-    python src/prepare.py pv
-    python src/train.py effb0.pth   # re-run until it stops saying "paused"
-    python src/baseline.py
-    python src/evaluate.py          # same: re-run while "paused"
-Delete `cache/` and `outputs/pred.json` before retraining.
+## 🚀 Live Demo
 
-## Deploy
-- Streamlit Community Cloud: push this folder to GitHub, sign in at share.streamlit.io, create an app with `app.py`.
-- Any Docker host: `docker build -t plant . && docker run -p 8501:8501 plant`
+**[Try the app](https://automated-plant-disease-project-pgfqrerl7rszvxurwwtrs6.streamlit.app)**
+
+## Features
+
+- Image upload or camera capture
+- 38 classes across 14 crops
+- Confidence score and top 3 predictions
+- Grad-CAM heatmap showing where the model looked
+- Warning when confidence is below 60%
+
+## Model
+
+EfficientNet-B0 pretrained on ImageNet, with the last block and classifier fine-tuned on the [PlantVillage dataset](https://github.com/spMohanty/PlantVillage-Dataset). Training used 14,060 images, with 2,213 for validation and 8,054 for testing.
+
+| Metric (test set) | Score |
+|---|---|
+| Accuracy | 96.5% |
+| Precision (macro) | 95.1% |
+| Recall (macro) | 96.6% |
+| F1 score (macro) | 95.7% |
+
+A small CNN trained from scratch, used as a baseline, reached 61.3% on a 2,000-image sample of the test set.
+
+## Tech Stack
+
+Python, PyTorch, timm, Streamlit
+
+## Run Locally
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Limitations
+
+- The dataset photos have plain backgrounds, so accuracy on field photos is likely to be lower.
+- The model can give confident answers for images that are not supported leaves.
+- The heatmap shows that the model sometimes relies on the background.
+- Treatment advice is general. Consult an agriculture expert before acting on it.
